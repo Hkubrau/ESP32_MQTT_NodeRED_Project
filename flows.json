@@ -1,0 +1,408 @@
+[
+    {
+        "id": "2e9e72a12f70a5cd",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "236a344c7b94d057",
+        "type": "mqtt in",
+        "z": "2e9e72a12f70a5cd",
+        "name": "",
+        "topic": "23100011002/mesafe",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "cd822ba4f1c078ec",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 280,
+        "y": 120,
+        "wires": [
+            [
+                "abec816201177036"
+            ]
+        ]
+    },
+    {
+        "id": "abec816201177036",
+        "type": "ui_gauge",
+        "z": "2e9e72a12f70a5cd",
+        "name": "",
+        "group": "7b4288c478cebf29",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Mesafe",
+        "label": "cm",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "400",
+        "colors": [
+            "#b30000",
+            "#e6e600",
+            "#3acb4a"
+        ],
+        "seg1": "50",
+        "seg2": "120",
+        "diff": false,
+        "className": "",
+        "x": 540,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "bb8b5bf4dcb7e888",
+        "type": "ui_button",
+        "z": "2e9e72a12f70a5cd",
+        "name": "",
+        "group": "7b4288c478cebf29",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "LED Aç",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "ON",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 240,
+        "y": 220,
+        "wires": [
+            [
+                "4e58ed1170d6e793"
+            ]
+        ]
+    },
+    {
+        "id": "4e58ed1170d6e793",
+        "type": "mqtt out",
+        "z": "2e9e72a12f70a5cd",
+        "name": "",
+        "topic": "23100011002/led",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "cd822ba4f1c078ec",
+        "x": 550,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "868286d52e384b0a",
+        "type": "ui_button",
+        "z": "2e9e72a12f70a5cd",
+        "name": "",
+        "group": "7b4288c478cebf29",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "LED Kapat",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "OFF",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 250,
+        "y": 300,
+        "wires": [
+            [
+                "4e58ed1170d6e793"
+            ]
+        ]
+    },
+    {
+        "id": "d726801b061b28b9",
+        "type": "mqtt out",
+        "z": "2e9e72a12f70a5cd",
+        "name": "",
+        "topic": "",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "cd822ba4f1c078ec",
+        "x": 1090,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "148725c62d5dc619",
+        "type": "mqtt in",
+        "z": "2e9e72a12f70a5cd",
+        "name": "",
+        "topic": "23100011002/durum",
+        "qos": "2",
+        "datatype": "json",
+        "broker": "cd822ba4f1c078ec",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 210,
+        "y": 440,
+        "wires": [
+            [
+                "73e540febc4ce2ac"
+            ]
+        ]
+    },
+    {
+        "id": "73e540febc4ce2ac",
+        "type": "function",
+        "z": "2e9e72a12f70a5cd",
+        "name": "function 1",
+        "func": "var d = msg.payload;\nvar alarmText = d.alarm == 1 ? 'AKTIF' : 'PASIF';\nvar ledText = d.led == 1 ? 'ACIK' : 'KAPALI';\n\nvar info = 'Mesafe: ' + d.mesafe + ' cm\\n';\ninfo += 'Alarm: ' + alarmText + '\\n';\ninfo += 'LED Kontrol: ' + ledText + '\\n';\ninfo += 'Mod: ' + d.mod + '\\n';\ninfo += 'Renk (RGB): ' + d.r + ', ' + d.g + ', ' + d.b;\n\nvar hex = '#' +\n    ('0' + Number(d.r).toString(16)).slice(-2) +\n    ('0' + Number(d.g).toString(16)).slice(-2) +\n    ('0' + Number(d.b).toString(16)).slice(-2);\n\nvar textMsg = { payload: info };\nvar colorMsg = { payload: '<div style=\"width:100%;height:60px;background:' + hex + ';border:2px solid #333;border-radius:8px;\"></div>' };\n\nreturn [textMsg, colorMsg];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 460,
+        "wires": [
+            [
+                "a0a46649dd4c59cf"
+            ]
+        ],
+        "outputLabels": [
+            "2"
+        ]
+    },
+    {
+        "id": "a0a46649dd4c59cf",
+        "type": "ui_template",
+        "z": "2e9e72a12f70a5cd",
+        "group": "e1360e2407482504",
+        "name": "",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "format": "<div ng-bind-html=\"msg.payload\"></div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 640,
+        "y": 520,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0c64bbc08db302f0",
+        "type": "ui_button",
+        "z": "2e9e72a12f70a5cd",
+        "name": "",
+        "group": "ccc4243f44af950a",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "AUTO",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "AUTO",
+        "payloadType": "str",
+        "topic": "23100011002/renk",
+        "topicType": "str",
+        "x": 770,
+        "y": 240,
+        "wires": [
+            [
+                "d726801b061b28b9"
+            ]
+        ]
+    },
+    {
+        "id": "42b05763f945ee98",
+        "type": "ui_button",
+        "z": "2e9e72a12f70a5cd",
+        "name": "",
+        "group": "ccc4243f44af950a",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "KIRMIZI",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "RED",
+        "payloadType": "str",
+        "topic": "23100011002/renk",
+        "topicType": "str",
+        "x": 760,
+        "y": 300,
+        "wires": [
+            [
+                "d726801b061b28b9"
+            ]
+        ]
+    },
+    {
+        "id": "caf290034b3caa21",
+        "type": "ui_button",
+        "z": "2e9e72a12f70a5cd",
+        "name": "",
+        "group": "ccc4243f44af950a",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "MAVİ",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "BLUE",
+        "payloadType": "str",
+        "topic": "23100011002/renk",
+        "topicType": "str",
+        "x": 770,
+        "y": 380,
+        "wires": [
+            [
+                "d726801b061b28b9"
+            ]
+        ]
+    },
+    {
+        "id": "51e67fa46b8e591e",
+        "type": "ui_button",
+        "z": "2e9e72a12f70a5cd",
+        "name": "",
+        "group": "ccc4243f44af950a",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "YESIL",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "GREEN",
+        "payloadType": "str",
+        "topic": "23100011002/renk",
+        "topicType": "str",
+        "x": 870,
+        "y": 440,
+        "wires": [
+            [
+                "d726801b061b28b9"
+            ]
+        ]
+    },
+    {
+        "id": "cd822ba4f1c078ec",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "7b4288c478cebf29",
+        "type": "ui_group",
+        "name": "Sensors",
+        "tab": "c6fdabc5d9557356",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "e1360e2407482504",
+        "type": "ui_group",
+        "name": "Sistem Durumu",
+        "tab": "c6fdabc5d9557356",
+        "order": 3,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "ccc4243f44af950a",
+        "type": "ui_group",
+        "name": "Renk Secimi",
+        "tab": "c6fdabc5d9557356",
+        "order": 2,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "c6fdabc5d9557356",
+        "type": "ui_tab",
+        "name": "IoT Dashboard",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "be1868e38fd3f406",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
